@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Transition Playbook</title>
+    <!-- Tailwind CSS loaded via CDN for zero-build setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Replicating the simple fade-in animation from the React app */
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-12 px-6 shadow-md">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-3xl">🧭</span>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Retirement Transition Playbook</h1>
+            </div>
+            <p class="text-lg text-slate-300 max-w-2xl">
+                Your personalized guide to navigating Social Security, tax bracket management, and optimizing your 401(k)/Roth contribution strategy over the next 2-3 years.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 mt-8 space-y-8">
+        
+        <!-- At a Glance Dashboard -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">New SS Income</h3>
+                <p class="text-3xl font-extrabold text-blue-600">$2,899 <span class="text-sm font-normal text-slate-500">Net/mo</span></p>
+                <p class="text-xs text-slate-400 mt-2">Gross: $3,222. Withholding: 10%.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Tax Bracket</h3>
+                <p class="text-3xl font-extrabold text-slate-800">22%</p>
+                <p class="text-xs text-slate-400 mt-2">Expected to remain stable even with SS and upcoming 33.1% raise.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">401k Target</h3>
+                <p class="text-3xl font-extrabold text-emerald-600">8% Roth</p>
+                <p class="text-xs text-slate-400 mt-2">Shift from 6% pre-tax. Leave existing $251k alone.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Roth Rules Clarifier -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-blue-50 px-6 py-4 border-b border-blue-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-blue-900 flex items-center gap-2">
+                        <span>🔍</span> The Roth Rules Clarifier
+                    </h2>
+                    <p class="text-sm text-blue-700 mt-1">Understanding the difference in account types and withdrawal rules.</p>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Tab Buttons -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button id="btn-pretax" onclick="setActiveRothTab('pretax')" class="px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Pre-Tax 401(k)
+                    </button>
+                    <button id="btn-contributions" onclick="setActiveRothTab('contributions')" class="px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-emerald-600 text-white">
+                        Roth IRA (Contributions)
+                    </button>
+                    <button id="btn-earnings" onclick="setActiveRothTab('earnings')" class="px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Roth IRA (Earnings)
+                    </button>
+                </div>
+
+                <!-- Tab Content Areas -->
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 min-h-[200px]">
+                    
+                    <!-- Pre-Tax Content -->
+                    <div id="content-pretax" class="hidden animate-fadeIn">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Pre-Tax 401(k) (Your existing $251k)</h3>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold mt-0.5">↳</span>
+                                <span><strong>Tax Status:</strong> Taxes are deferred. You will pay income tax on every dollar you withdraw in retirement.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold mt-0.5">↳</span>
+                                <span><strong>Accessibility:</strong> Restricted. Early withdrawals (before 59½) usually incur a 10% penalty plus taxes.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold mt-0.5">↳</span>
+                                <span><strong>Government Mandates:</strong> Subject to Required Minimum Distributions (RMDs) starting at age 73 (est. $10,000/yr on current balance).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Contributions Content -->
+                    <div id="content-contributions" class="animate-fadeIn">
+                        <h3 class="text-lg font-bold text-emerald-700 mb-2">Roth IRA: Your Original Contributions</h3>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                                <span><strong>Tax Status:</strong> Already taxed. You paid taxes on this money before it went into the account.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                                <span><strong>Accessibility:</strong> Highly flexible. Because you already paid taxes on it, you can withdraw your original contributions <strong>at any time, tax-free and penalty-free</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                                <span><strong>The Takeaway:</strong> This portion of a Roth acts very much like a flexible savings account.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Earnings Content -->
+                    <div id="content-earnings" class="hidden animate-fadeIn">
+                        <h3 class="text-lg font-bold text-emerald-700 mb-2">Roth IRA: The Growth & Earnings</h3>
+                        <p class="text-sm text-slate-500 mb-4 font-medium italic">The rules change for the money your investments *earned* while in the account.</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-orange-500 font-bold mt-0.5">⚠</span>
+                                <span><strong>Tax Status:</strong> Tax-free ONLY IF the withdrawal is considered "Qualified."</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-orange-500 font-bold mt-0.5">⚠</span>
+                                <span><strong>The 5-Year Rule:</strong> Even though you are over 59½, the earnings are only tax-free if your first Roth IRA contribution was made at least 5 years ago.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-orange-500 font-bold mt-0.5">⚠</span>
+                                <span><strong>The Takeaway:</strong> Do not treat Roth earnings as immediate emergency cash until you have verified you meet the 5-year aging requirement.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-4 italic">
+                    *Note: Roth 401(k)s have slightly different accessibility rules than Roth IRAs. Check with the Fidelity 401(k) team for specific plan rules.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Action Plan -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-200">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span>📋</span> Next Steps Checklist
+                </h2>
+            </div>
+            
+            <div class="p-6 bg-slate-50 border-b border-slate-200">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-slate-600">Transition Readiness Progress</span>
+                    <span id="progress-text" class="text-sm font-bold text-emerald-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="task-list" class="p-2">
+                <!-- Tasks will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript to handle interactivity (Tabs and Tasks) -->
+    <script>
+        // --- 1. Roth Clarifier Tabs Logic ---
+        function setActiveRothTab(tabName) {
+            const tabs = ['pretax', 'contributions', 'earnings'];
+            
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`btn-${tab}`);
+                const content = document.getElementById(`content-${tab}`);
+                
+                if (tab === tabName) {
+                    // Make Active
+                    content.classList.remove('hidden');
+                    if(tab === 'pretax') {
+                        btn.className = `px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-slate-800 text-white`;
+                    } else {
+                        btn.className = `px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-emerald-600 text-white`;
+                    }
+                } else {
+                    // Make Inactive
+                    content.classList.add('hidden');
+                    btn.className = `px-4 py-2 rounded-md text-sm font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200`;
+                }
+            });
+        }
+
+        // --- 2. Checklist & Progress Bar Logic ---
+        let tasks = [
+            { id: 1, text: "Review affordability of shifting to 0% pre-tax / 8% Roth.", completed: false },
+            { id: 2, text: "Confirm employer match rules with the 401(k) team.", completed: false },
+            { id: 3, text: "Calculate exactly how much of the $2,899 net SS check is needed for living expenses.", completed: false },
+            { id: 4, text: "Open a separate taxable brokerage account for excess Social Security cash.", completed: false },
+            { id: 5, text: "Call Harry Bovey (Ext. 50712) to schedule a full income planning session.", completed: false },
+            { id: 6, text: "Finalize a 2-3 year payoff plan for the $30k mortgage and $15k car loans.", completed: false }
+        ];
+
+        function toggleTask(id) {
+            // Find task and toggle its completed state
+            const taskIndex = tasks.findIndex(t => t.id === id);
+            if (taskIndex !== -1) {
+                tasks[taskIndex].completed = !tasks[taskIndex].completed;
+            }
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const taskListContainer = document.getElementById('task-list');
+            
+            // Build the HTML for the tasks
+            taskListContainer.innerHTML = tasks.map(task => `
+                <label class="flex items-start gap-4 p-4 cursor-pointer hover:bg-slate-50 transition-colors rounded-lg ${task.completed ? 'opacity-60' : ''}">
+                    <div class="relative flex items-center justify-center mt-0.5">
+                        <input 
+                            type="checkbox" 
+                            onchange="toggleTask(${task.id})"
+                            ${task.completed ? 'checked' : ''}
+                            class="peer appearance-none w-5 h-5 border-2 border-slate-300 rounded-md checked:bg-emerald-500 checked:border-emerald-500 cursor-pointer transition-colors"
+                        />
+                        <svg class="absolute w-3.5 h-3.5 text-white pointer-events-none opacity-0 peer-checked:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <span class="text-slate-700 select-none ${task.completed ? 'line-through' : ''}">
+                        ${task.text}
+                    </span>
+                </label>
+            `).join('');
+
+            // Update Progress Bar
+            const completedCount = tasks.filter(t => t.completed).length;
+            const progress = tasks.length === 0 ? 0 : (completedCount / tasks.length) * 100;
+            
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').innerText = `${Math.round(progress)}%`;
+        }
+
+        // Initialize tasks on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTasks();
+        });
+    </script>
+</body>
+</html>
